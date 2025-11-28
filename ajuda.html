@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthFlow | Ajuda e Mapa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+    <header class="navbar navbar-solid">
+        <div class="container nav-container">
+            <h1 class="logo dark-logo">Health<span>Flow</span></h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="triagem.html" class="btn-nav">Ir para Triagem</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container section">
+        
+        <section class="emergency-row">
+            <div class="section-header text-center">
+                <h2>Canais de Emergência</h2>
+                <p>Se a situação for crítica, não use o app. Ligue imediatamente.</p>
+            </div>
+            <div class="emergency-grid">
+                <div class="emer-card red">
+                    <div class="emer-icon">🚑</div>
+                    <h3>SAMU</h3>
+                    <div class="number">192</div>
+                    <p>Urgências clínicas, traumáticas, ginecológicas.</p>
+                </div>
+                <div class="emer-card fire">
+                    <div class="emer-icon">🚒</div>
+                    <h3>BOMBEIROS</h3>
+                    <div class="number">193</div>
+                    <p>Acidentes com vítimas presas, incêndios, resgates.</p>
+                </div>
+                <div class="emer-card yellow">
+                    <div class="emer-icon">🎗️</div>
+                    <h3>CVV</h3>
+                    <div class="number">188</div>
+                    <p>Apoio emocional e prevenção ao suicídio.</p>
+                </div>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <section class="how-it-works">
+            <div class="section-header text-center">
+                <h2>Como o HealthFlow funciona?</h2>
+                <p>Entenda o fluxo da nossa tecnologia de triagem.</p>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item left">
+                    <div class="content">
+                        <h3>1. Coleta de Dados</h3>
+                        <p>Você informa seus sintomas em nosso formulário categorizado (respiratório, dores, etc).</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="content">
+                        <h3>2. Processamento IA</h3>
+                        <p>O algoritmo verifica "Red Flags" (sinais de perigo) e calcula um score de gravidade.</p>
+                    </div>
+                </div>
+                <div class="timeline-item left">
+                    <div class="content">
+                        <h3>3. Classificação de Risco</h3>
+                        <p>Determinamos se é um caso de Emergência, Urgência (UPA), Atenção Básica (UBS) ou Autocuidado.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="content">
+                        <h3>4. Ticket Virtual</h3>
+                        <p>Geramos um pré-agendamento para agilizar sua entrada na unidade correta.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <section class="map-section">
+            <div class="section-header text-center">
+                <h2>Unidades Próximas</h2>
+                <p>O mapa abaixo mostra hospitais simulados próximos à sua região.</p>
+            </div>
+            <div id="map"></div>
+            <p class="text-center" style="margin-top: 10px; font-size: 0.9rem; color: #666;">
+                *Para visualizar sua posição real, permita o acesso à localização no navegador.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>FIAP Global Solution 2025 - Protótipo Educacional.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+    <script>
+        window.onload = initMap;
+    </script>
+</body>
+</html>

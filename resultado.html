@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthFlow | Resultado da Análise</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+    <header class="navbar navbar-solid">
+        <div class="container nav-container">
+            <h1 class="logo dark-logo">Health<span>Flow</span></h1>
+            <nav>
+                <ul>
+                    <li><a href="triagem.html">Refazer Triagem</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container section result-section">
+        <div id="resultCard" class="result-card loading">
+            <div class="status-icon" id="statusIcon">⏳</div>
+            <h2 id="tituloResultado">Processando dados clínicos...</h2>
+            <p class="result-description" id="textoResultado">Aguarde enquanto nossa IA analisa suas respostas contra os protocolos de saúde.</p>
+            
+            <div class="recommendation-box" id="boxRecomendacao" style="display: none;">
+                <h3>Direcionamento Recomendado:</h3>
+                <div class="destination" id="destinoFinal">--</div>
+            </div>
+        </div>
+        
+        <div class="ticket-container" id="ticketContainer" style="display: none;">
+             <div class="ticket-header">
+                 <h4>Pré-Agendamento Digital</h4>
+                 <span class="date">28 NOV 2025</span>
+             </div>
+             <div class="ticket-body">
+                 <div class="ticket-info">
+                     <small>Senha Virtual</small>
+                     <strong id="ticketCode">#A-000</strong>
+                 </div>
+                 <div class="ticket-info">
+                     <small>Prioridade Calculada</small>
+                     <strong id="ticketPriority">--</strong>
+                 </div>
+                 <div class="ticket-info">
+                    <small>Espera Estimada</small>
+                    <strong id="tempoEspera">-- min</strong>
+                </div>
+             </div>
+             <p class="ticket-footer">Apresente este código na recepção da unidade indicada.</p>
+        </div>
+
+        <div class="actions text-center">
+            <button onclick="window.print()" class="btn btn-outline">🖨️ Salvar / Imprimir Relatório</button>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        setTimeout(() => {
+             exibirResultadoComplexo();
+        }, 800);
+    </script>
+</body>
+</html>

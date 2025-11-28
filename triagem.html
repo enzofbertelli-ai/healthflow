@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthFlow | Triagem de Sintomas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+    <header class="navbar navbar-solid">
+        <div class="container nav-container">
+            <h1 class="logo dark-logo">Health<span>Flow</span></h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Voltar ao Início</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container section triage-section">
+        <div class="section-header text-left">
+            <h2>Avaliação Clínica Digital</h2>
+            <p>Selecione todos os sintomas que você está sentindo no momento. Seja preciso.</p>
+        </div>
+        
+        <form id="triageForm">
+            <div class="category-group">
+                <h3><span class="cat-icon">🌡️</span>Sinais Gerais & Temperatura</h3>
+                <div class="symptom-grid">
+                    <label class="symptom-card">
+                        <input type="checkbox" value="10">
+                        <span class="checkmark"></span>
+                        <span class="label-text">Febre acima de 39ºC (persistente)</span>
+                    </label>
+                    <label class="symptom-card">
+                        <input type="checkbox" value="3">
+                        <span class="checkmark"></span>
+                        <span class="label-text">Febre baixa / Estado febril (37.5º - 38.5º)</span>
+                    </label>
+                    <label class="symptom-card">
+                        <input type="checkbox" value="2">
+                        <span class="checkmark"></span>
+                        <span class="label-text">Calafrios ou tremores</span>
+                    </label>
+                    <label class="symptom-card">
+                        <input type="checkbox" value="4">
+                        <span class="checkmark"></span>
+                        <span class="label-text">Fraqueza extrema / Prostração</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="category-group">
+                <h3><span class="cat-icon">🫁</span>Respiratório</h3>
+                <div class="symptom-grid">
+                    <label class="symptom-card red-flag">
+                        <input type="checkbox" value="50" data-redflag="true">
+                        <span class="checkmark"></span>
+                        <span class="label-text">Dificuldade grave para respirar / Falta de ar intensa</span>
+                    </label>
+                    <label class="symptom-card">
+                        <input type="checkbox" value="5">
+                        <span class="checkmark"></span>
+                        <span class="label-text">Tosse seca persistente</span>
+                    </label>
+                    <label class="symptom-card">
+                        <input type="checkbox" value="4">
+                        <span class="checkmark"></span>
+                        <span class="label-text">Tosse com catarro/secreção</span>
+                    </label>
+                    <label class="symptom-card">
+                        <input type="checkbox" value="2">
+                        <span class="checkmark"></span>
+                        <span class="label-text">Coriza / Nariz escorrendo</span>
+                    </label>
+                    <label class="symptom-card">
+                        <input type="checkbox" value="3">
+                        <span class="checkmark"></span>
+                        <span class="label-text">Dor de garganta</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="category-group">
+                <h3><span class="cat-icon">⚡</span>Dores no Corpo</h3>
+                <div class="symptom-grid">
+                    <label class="symptom-card red-flag">
+                        <input type="checkbox" value="50" data-redflag="true">
+                        <span class="checkmark"></span>
+                        <span class="label-text">Dor forte ou opressão no peito</span>
+                    </label>
+                    <label class="symptom-card">
+                        <input type="checkbox" value="3">
+                        <span class="checkmark"></span>
+                        <span class="label-text">Dor de cabeça forte e súbita</span>
+                    </label>
+                    <label class="symptom-card">
+                        <input type="checkbox" value="2">
+                        <span class="checkmark"></span>
+                        <span class="label-text">Dor de cabeça leve/moderada</span>
+                    </label>
+                    <label class="symptom-card">
+                        <input type="checkbox" value="3">
+                        <span class="checkmark"></span>
+                        <span class="label-text">Dores musculares intensas (no corpo todo)</span>
+                    </label>
+                </div>
+            </div>
+
+             <div class="category-group">
+                <h3><span class="cat-icon">🤢</span>Gastrointestinal & Neurológico</h3>
+                <div class="symptom-grid">
+                    <label class="symptom-card red-flag">
+                        <input type="checkbox" value="50" data-redflag="true">
+                        <span class="checkmark"></span>
+                        <span class="label-text">Confusão mental / Desorientação súbita</span>
+                    </label>
+                    <label class="symptom-card">
+                        <input type="checkbox" value="6">
+                        <span class="checkmark"></span>
+                        <span class="label-text">Vômitos persistentes (não para nada no estômago)</span>
+                    </label>
+                    <label class="symptom-card">
+                        <input type="checkbox" value="4">
+                        <span class="checkmark"></span>
+                        <span class="label-text">Diarreia líquida (mais de 3x ao dia)</span>
+                    </label>
+                     <label class="symptom-card">
+                        <input type="checkbox" value="2">
+                        <span class="checkmark"></span>
+                        <span class="label-text">Náusea / Enjoo leve</span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="form-actions">
+                <p class="disclaimer">Nota: Este é um sistema de auxílio à decisão, não substitui um diagnóstico médico profissional.</p>
+                <button type="button" class="btn btn-primary btn-xl full-width-mobile" onclick="processarTriagemComplexa()">Processar Análise Clínica</button>
+            </div>
+        </form>
+    </main>
+    
+    <script src="script.js"></script>
+</body>
+</html>
